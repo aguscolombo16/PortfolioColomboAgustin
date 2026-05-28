@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap');
+
+:root {
+    --background-color: #0f172a;       
+    --surface-color: #1e293b;          
+    --primary-color: #3b82f6;          
+    --primary-text-color: #f8fafc;     
+    --secondary-text-color: #94a3b8;   
+    --header-background-color: #0b0f19;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: var(--primary-text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+/***** Menú de Navegación *****/
+header {
+    background-color: var(--header-background-color);
+    padding: 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+nav ul li a {
+    color: var(--secondary-text-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/***** Estructura General *****/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 4rem;
+}
+
+section {
+    padding: 4rem 0 2rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #ffffff, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 4px;
+    background-color: var(--primary-color);
+    bottom: -10px;
+    left: 0;
+    border-radius: 2px;
+}
+
+p {
+    color: var(--secondary-text-color);
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+/***** Hero Section *****/
+.hero-container {
+    text-align: center;
+    padding: 4rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-img-container img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 2rem 0;
+    border: 4px solid var(--surface-color);
+}
+
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.resume-btn:hover {
+    transform: translateY(-2px);
+    background-color: #2563eb;
+}
+
+/***** SOLUCIÓN AL PROBLEMA: Sección Proyectos Arreglada *****/
+.proyectos {
+    width: 100%;
+}
+
+.galeria-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Hace que se pongan uno al lado del otro automáticamente */
+    gap: 2rem; /* Espacio limpio entre tarjetas */
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.proyecto {
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column; /* Alinea el contenido interno verticalmente */
+    height: 100%; /* Obliga a todas las tarjetas a medir lo mismo */
+    transition: var(--transition);
+}
+
+.proyecto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.proyecto img {
+    width: 100%;
+    height: 200px; /* Altura fija para que todas las imágenes se vean iguales */
+    object-fit: cover; /* Evita que las capturas de pantalla se deformen */
+}
+
+.proyecto h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 1.5rem 1.5rem 0.5rem;
+    color: var(--primary-text-color);
+}
+
+.proyecto p {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 0.9rem;
+    flex-grow: 1; /* Hace que el texto ocupe el espacio disponible para nivelar los botones al fondo */
+    line-height: 1.5;
+}
+
+.project-links {
+    padding: 1.2rem 1.5rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-links a {
+    color: var(--primary-text-color);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.project-links a:hover {
+    color: var(--primary-color);
+}
+
+.tech-tag {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--primary-color);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/***** Contacto y Footer *****/
+.contacto {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: var(--surface-color);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+}
+
+.contacto .redes {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.contacto .redes a { color: #fff; }
+
+@media screen and (max-width: 768px) {
+    main { padding: 2rem 1.5rem; }
+    h1 { font-size: 2.5rem; }
+    nav ul { gap: 1.2rem; }
+}
+/***** Sección Contacto y Formulario Arreglados *****/
+
+.contacto {
+    max-width: 800px; /* Agrandamos el contenedor para que el formulario se vea ancho y profesional */
+    margin: 4rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--surface-color); /* Usa el fondo oscuro de tarjeta */
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.contacto h5 {
+    margin-bottom: 1.5rem;
+    font-size: 2.2rem;
+    color: #fff;
+    font-weight: 700;
+}
+
+.contacto .redes {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 0.5rem;
+}
+
+.redes a, .datos a {
+    color: #fff;
+    transition: var(--transition);
+}
+
+.redes a:hover, .datos a:hover {
+    color: var(--primary-color); /* Ilumina con el azul acentuado al pasar el mouse */
+    transform: translateY(-3px);
+}
+
+.datos {
+    margin-top: 15px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 20px;
+}
+
+/* Contenedor del formulario */
+.formulario {
+    width: 100%; /* Toma todo el ancho de la tarjeta de contacto */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Solución definitiva al tamaño del iframe */
+.contacto iframe {
+    width: 100%;       /* Se expande a lo ancho de forma fluida */
+    height: 800px;     /* Altura gigante para ver las preguntas enteras sin scroll cortado */
+    background: #ffffff; /* Fondo blanco nativo de Google Forms para máxima legibilidad */
+    display: block;
+}
+
+/***** Adaptabilidad para Celulares Chicos *****/
+@media screen and (max-width: 768px) {
+    .contacto {
+        max-width: 95%;
+        padding: 2rem 1rem;
+    }
+
+    .contacto h5 {
+        font-size: 1.8rem;
+    }
+    
+    .contacto iframe {
+        height: 850px; /* Le damos un toque más de altura en celulares porque los inputs se estiran */
+    }
+}
